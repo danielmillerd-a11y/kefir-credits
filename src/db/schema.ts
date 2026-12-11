@@ -34,6 +34,9 @@ export const members = pgTable("members", {
   role: roleEnum("role").notNull().default("member"),
   active: boolean("active").notNull().default(true),
   notes: text("notes"),
+  // After 5 wrong PINs in a row, sign-in is paused for 10 minutes.
+  failedPinAttempts: integer("failed_pin_attempts").notNull().default(0),
+  lockedUntil: timestamp("locked_until", { withTimezone: true }),
   joinedAt: timestamp("joined_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
