@@ -91,6 +91,8 @@ export const entries = pgTable(
     guideItemId: integer("guide_item_id").references(() => guideItems.id),
     description: text("description").notNull(),
     quantity: numeric("quantity", { precision: 8, scale: 2, mode: "number" }).notNull().default(1),
+    // Copied from the value guide when logged, so old history reads the same if the guide changes.
+    unit: text("unit").notNull().default(""),
     // Always a positive number. Whether it adds or subtracts depends on `kind`.
     credits: integer("credits").notNull(),
     // Take entries only.

@@ -1,0 +1,1 @@
+ALTER TABLE "entries" ADD COLUMN "unit" text DEFAULT '' NOT NULL;

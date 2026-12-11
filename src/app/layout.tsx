@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Nunito } from "next/font/google";
 import Link from "next/link";
-import { BottomNav } from "@/components/BottomNav";
+import { Suspense } from "react";
+import { BottomNav, NavBar } from "@/components/BottomNav";
 import "./globals.css";
 
 // Fraunces = soft, old-style serif for headings. Nunito = round, friendly body text.
@@ -36,7 +37,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* pb-28 leaves room for the bottom navigation bar */}
         <main className="mx-auto max-w-xl px-4 pt-4 pb-28">{children}</main>
 
-        <BottomNav />
+        <Suspense fallback={<NavBar pathname={null} />}>
+          <BottomNav />
+        </Suspense>
       </body>
     </html>
   );

@@ -30,12 +30,12 @@ async function main() {
   const people = await db
     .insert(members)
     .values([
-      { name: "Jared", role: "admin", pinHash: pin("1111"), email: "jared@example.com" },
-      { name: "Robin", role: "admin", pinHash: pin("2222"), notes: "Sample admin. Rename to yourself!" },
-      { name: "Maya", pinHash: pin("1234"), notes: "Has the big apple tree in Fernwood" },
-      { name: "Theo", pinHash: pin("1234"), notes: "Drives the orchard runs" },
-      { name: "Priya", pinHash: pin("1234") },
-      { name: "Gus", pinHash: pin("1234"), notes: "Lends the big crock" },
+      { name: "Jared", joinedAt: new Date("2025-09-01T12:00:00Z"), role: "admin", pinHash: pin("1111"), email: "jared@example.com" },
+      { name: "Robin", joinedAt: new Date("2025-09-01T12:00:00Z"), role: "admin", pinHash: pin("2222"), notes: "Sample admin. Rename to yourself!" },
+      { name: "Maya", joinedAt: new Date("2025-10-12T12:00:00Z"), pinHash: pin("1234"), notes: "Has the big apple tree in Fernwood" },
+      { name: "Theo", joinedAt: new Date("2026-03-04T12:00:00Z"), pinHash: pin("1234"), notes: "Drives the orchard runs" },
+      { name: "Priya", joinedAt: new Date("2026-06-20T12:00:00Z"), pinHash: pin("1234") },
+      { name: "Gus", joinedAt: new Date("2026-08-15T12:00:00Z"), pinHash: pin("1234"), notes: "Lends the big crock" },
     ])
     .returning();
   const who = Object.fromEntries(people.map((p) => [p.name, p.id]));
@@ -98,6 +98,7 @@ async function main() {
     guideItemId: item[itemName].id,
     description: extra.description ?? itemName,
     quantity,
+    unit: item[itemName].unit,
     credits: extra.credits ?? Math.round(quantity * item[itemName].creditsPerUnit),
     date,
     notes: extra.notes,
@@ -113,7 +114,7 @@ async function main() {
     give("Robin", "Brew-day help", 5, "2026-11-28"),
     give("Priya", "Brew-day help", 3, "2026-11-28", { notes: "Washed and sanitised every bottle we own" }),
     give("Gus", "Skills or a workshop", 1, "2026-11-28", {
-      description: "Lent the big crock",
+      description: "Loan of the big crock",
       credits: 5,
       notes: "Equipment loan, valued by hand",
     }),
@@ -144,6 +145,7 @@ async function main() {
     guideItemId: item[itemName].id,
     description: itemName,
     quantity,
+    unit: item[itemName].unit,
     credits: quantity * item[itemName].creditsPerUnit,
     batchId: blackberry.id,
     litres: ((item[itemName].volumeMl ?? 0) * quantity) / 1000,

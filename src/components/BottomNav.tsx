@@ -11,16 +11,22 @@ const tabs = [
   { href: "/members", label: "Circle", icon: "🌳" },
 ];
 
+/** Reads the current page so the right tab is highlighted. */
 export function BottomNav() {
   const pathname = usePathname();
   // Hide the nav on the sign-in page.
   if (pathname === "/login") return null;
+  return <NavBar pathname={pathname} />;
+}
+
+/** The bar itself. With no pathname (while loading) nothing is highlighted. */
+export function NavBar({ pathname }: { pathname: string | null }) {
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-parchment bg-cream/95 backdrop-blur pb-[env(safe-area-inset-bottom)]">
       <ul className="mx-auto grid max-w-xl grid-cols-5">
         {tabs.map((tab) => {
-          const active = tab.href === "/" ? pathname === "/" : pathname.startsWith(tab.href);
+          const active = tab.href === "/" ? pathname === "/" : !!pathname?.startsWith(tab.href);
           return (
             <li key={tab.href}>
               <Link
