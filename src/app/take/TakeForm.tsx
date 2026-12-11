@@ -31,9 +31,9 @@ export function TakeForm({ items, batches, people, me, balance, preselectedBatch
   const needsBatch = !!item?.volumeMl;
   const batch = batches.find((b) => b.id === batchId);
   const litres = item?.volumeMl ? (item.volumeMl * quantity) / 1000 : 0;
-  const cost = item ? item.creditsPerUnit * quantity : 0;
+  const creditsUsed = item ? item.creditsPerUnit * quantity : 0;
   const tooMuch = needsBatch && batch ? litres > batch.litresAvailable : false;
-  const after = balance - cost;
+  const after = balance - creditsUsed;
   // Choosing someone else (admins only) means we don't know their balance here.
   const showBalance = forMember === me.id;
 
@@ -135,7 +135,7 @@ export function TakeForm({ items, batches, people, me, balance, preselectedBatch
           <div className="card space-y-1">
             <div className="flex items-center justify-between">
               <span className="muted">Uses</span>
-              <span className="font-display text-3xl font-semibold text-bark">{creditsText(cost)}</span>
+              <span className="font-display text-3xl font-semibold text-bark">{creditsText(creditsUsed)}</span>
             </div>
             {showBalance && (
               <p className="text-base muted">
