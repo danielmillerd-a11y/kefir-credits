@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Kefir Credits colours. Change these to re-theme the whole app.
+  Use them in class names like: bg-cream, text-bark, bg-apple, border-leaf
+*/
+@theme {
+  --color-cream: #f8f2e4;
+  --color-parchment: #efe4cc;
+  --color-bark: #3f2c20;
+  --color-bark-soft: #6b5444;
+  --color-apple: #b23a2a;
+  --color-apple-dark: #8e2c1f;
+  --color-leaf: #56713a;
+  --color-leaf-dark: #435a2c;
+  --color-honey: #d69b35;
+  --color-fizz: #f3e8c8;
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-cream);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-bark);
+  /* A faint paper texture made of two soft radial gradients. */
+  background:
+    radial-gradient(circle at 15% 0%, #fffaf0 0, transparent 45%),
+    radial-gradient(circle at 100% 100%, #efe2c6 0, transparent 50%),
+    var(--color-cream);
+  background-attachment: fixed;
+}
+
+/* Big, friendly tap targets everywhere. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Reusable bits (use them like normal Tailwind classes). Kept here so page files stay short. */
+@utility card {
+  @apply rounded-2xl border border-parchment bg-white/70 p-4 shadow-[0_1px_0_#e6d8b8];
+}
+@utility btn {
+  @apply inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl px-5 text-lg font-semibold transition active:scale-[0.98] disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-apple text-cream hover:bg-apple-dark;
+}
+@utility btn-leaf {
+  @apply btn bg-leaf text-cream hover:bg-leaf-dark;
+}
+@utility btn-ghost {
+  @apply btn border-2 border-parchment bg-white/60 text-bark hover:bg-white;
+}
+@utility label {
+  @apply mb-1 block text-base font-semibold text-bark;
+}
+@utility field {
+  @apply block min-h-14 w-full rounded-xl border-2 border-parchment bg-white px-4 text-lg text-bark outline-none focus:border-honey;
+}
+@utility h1 {
+  @apply font-display text-3xl font-semibold text-bark;
+}
+@utility h2 {
+  @apply font-display text-xl font-semibold text-bark;
+}
+@utility muted {
+  @apply text-bark-soft;
 }
