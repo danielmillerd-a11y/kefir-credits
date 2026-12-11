@@ -34,14 +34,6 @@ body {
   background-attachment: fixed;
 }
 
-/* Big, friendly tap targets everywhere. */
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
 /* Reusable bits (use them like normal Tailwind classes). Kept here so page files stay short. */
 @utility card {
   @apply rounded-2xl border border-parchment bg-white/70 p-4 shadow-[0_1px_0_#e6d8b8];
