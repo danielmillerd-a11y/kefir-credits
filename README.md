@@ -134,7 +134,7 @@ npm run create-admin -- "Your Name" 1234
 npm run create-admin -- "Jared" 5678
 ```
 
-(Use your own PINs.) Then switch `.env` back to your `dev` branch.
+(Use your own PINs.) The first run also fills in a starter value guide (brew-day help, apples, bottles, kefir sizes…), so the forms have buttons straight away. Then switch `.env` back to your `dev` branch.
 
 Open your Vercel address (something like `kefir-credits.vercel.app`), sign in, and go to **Admin corner → Value guide** and **People** to set things up.
 
@@ -222,6 +222,7 @@ src/
     schema.ts             ← the database tables  ⭐ start here
     index.ts              ← the database connection
     seed.ts               ← sample data (npm run db:seed)
+    starter-guide.ts      ← the default value guide for a fresh database
     create-admin.ts       ← make/reset an admin (npm run create-admin)
   lib/
     auth.ts               ← sign-in cookie and "is this person an admin?" checks
